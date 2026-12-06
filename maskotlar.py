@@ -5,7 +5,7 @@ Kullanım (app.py):
     maskotlari_goster()
 
 Görseller `assets/maskotlar/` klasöründen okunur (şeffaf PNG):
-    orumcek.png | disiz.png | baymax.png | tsubasa.png
+    orumcek.png | disiz.png | baymax.png
 Başka görsel koyarsanız aynı adı verin. Not: Dişsiz'in kanat çırpması görselin
 oranına göre kesilmiş bölgelerle yapılır (aşağıda --dz-sol / --dz-sag); farklı bir
 Dişsiz görseli koyarsanız o iki değeri güncelleyin.
@@ -16,7 +16,7 @@ from pathlib import Path
 import streamlit as st
 
 ASSET_DIR = Path(__file__).parent / "assets" / "maskotlar"
-ADLAR = ("orumcek", "disiz", "baymax", "tsubasa")
+ADLAR = ("orumcek", "disiz", "baymax")
 MIME = {"png": "image/png", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"}
 
 
@@ -82,21 +82,6 @@ CSS = """
   50%{transform:rotate(4deg) translateY(0)}75%{transform:rotate(0) translateY(-4px)}}
 @keyframes bm-nefes{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.985)}}
 
-/* ============ 4) TSUBASA — zıplaya zıplaya koşar, ara sıra şut atar ============ */
-.mk-ts-yol{position:absolute;bottom:2px;left:46vw;width:68px;animation:ts-yol 16s linear infinite}
-.mk-ts-yon{animation:ts-yon 16s steps(1,end) infinite}
-.mk-ts{position:relative;aspect-ratio:220/330;transform-origin:50% 100%;animation:ts-zipla .46s ease-out infinite alternate}
-.mk-ts .mk-img{background-image:var(--img-tsubasa);filter:drop-shadow(0 3px 3px #0002);transform-origin:50% 100%;
-  animation:ts-sut 16s ease-in-out infinite}
-.mk-ts-yol .mk-golge{animation:ts-golge .46s ease-out infinite alternate}
-@keyframes ts-yol{0%{transform:translateX(0)}40%,50%{transform:translateX(24vw)}90%,100%{transform:translateX(0)}}
-@keyframes ts-yon{0%,50%{transform:scaleX(1)}51%,100%{transform:scaleX(-1)}}
-@keyframes ts-zipla{from{transform:translateY(0) rotate(-3deg) scale(1.03,.96)}to{transform:translateY(-13px) rotate(3deg) scale(.98,1.03)}}
-@keyframes ts-golge{from{transform:scale(1);opacity:1}to{transform:scale(.7);opacity:.6}}
-@keyframes ts-sut{0%,38%{transform:rotate(0) scale(1)}42%{transform:rotate(-8deg) scale(1.08,.9)}
-  46%{transform:rotate(10deg) translateY(-34px) scale(.96,1.06)}50%,88%{transform:rotate(0) scale(1)}
-  92%{transform:rotate(-8deg) scale(1.08,.9)}96%{transform:rotate(10deg) translateY(-34px)}100%{transform:rotate(0)}}
-
 @media (max-width:900px){.mk-layer{display:none}}
 @media (prefers-reduced-motion:reduce){.mk-layer *{animation:none!important}.mk-sp,.mk-dz-yol{display:none}}
 </style>
@@ -108,9 +93,6 @@ HTML = """
 
   <div class="mk-dz-yol"><div class="mk-dz-yon"><div class="mk-dz-dalga"><div class="mk-dz">
     <div class="g"></div><div class="l"></div><div class="r"></div></div></div></div></div>
-
-  <div class="mk-ts-yol"><div class="mk-ts-yon"><div class="mk-golge"></div>
-    <div class="mk-ts"><div class="mk-img"></div></div></div></div>
 
   <div class="mk-bm-yol"><div class="mk-bm-yon"><div class="mk-golge"></div>
     <div class="mk-bm"><div class="mk-img"></div></div></div></div>

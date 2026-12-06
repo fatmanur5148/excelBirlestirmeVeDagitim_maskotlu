@@ -44,4 +44,4 @@ pytest tests        # isteğe bağlı: testler
 - Dosyalar kalıcı olarak saklanmaz. Herkese açık uygulama bağlantısında hassas belge yüklemeyin.
 
 ## Maskotlar
-`maskotlar.py` arayüze CSS ile animasyonlu küçük maskotlar ekler. Kendi görsellerinizi `assets/maskotlar/` klasörüne `orumcek`, `disiz`, `baymax`, `tsubasa` adlarıyla (png/gif/webp/svg) koyun; yoksa yer tutucu çizim kullanılır. Kenar çubuğundaki "Maskotları göster" düğmesiyle kapatılır.
+`maskotlar.py` arayüze CSS ile animasyonlu küçük maskotlar ekler. Kendi görsellerinizi `assets/maskotlar/` klasörüne `orumcek`, `disiz`, `baymax` adlarıyla (png/gif/webp/svg) koyun; yoksa yer tutucu çizim kullanılır. Kenar çubuğundaki "Maskotları göster" düğmesiyle kapatılır.
